@@ -1,0 +1,6 @@
+{
+  "name": "BlueSky Duct Cleaning",
+  "description": "Professional Air Duct, Dryer Vent & Chimney Cleaning and Installation Services across the USA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

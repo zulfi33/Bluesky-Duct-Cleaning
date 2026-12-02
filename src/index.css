@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-bg-main: #071426;
+  --color-bg-secondary: #0b1e35;
+  --color-bg-card: #102944;
+  --color-blue-primary: #147deb;
+  --color-blue-sky: #35b9f5;
+  --color-text-light: #f4f8fc;
+  --color-text-muted: #a9b9cc;
+  --color-border-navy: #203b59;
+
+  /* Mobile Electric Blue Palette (< 768px) */
+  --color-mobile-electric: #0057ff;
+  --color-mobile-royal: #0038d9;
+  --color-mobile-sky: #00b4ff;
+  --color-mobile-ice: #f0f6ff;
+  --color-mobile-border: #dce8f8;
+  --color-mobile-muted: #64748b;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    scroll-padding-top: 12px;
+    overflow-x: clip;
+    background-color: #f0f6ff;
+    color: #071426;
+  }
+
+  body {
+    margin: 0;
+    background-color: #f0f6ff;
+    color: #071426;
+  }
+
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-top: 78px;
+      background-color: #071426;
+      color: #f4f8fc;
+    }
+
+    body {
+      background-color: #071426;
+      color: #f4f8fc;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes flagSway {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1.03);
+  }
+  50% {
+    transform: translate3d(-1.5%, 0.8%, 0) scale(1.06);
+  }
+}
+
+@keyframes sheetSlideUp {
+  0% {
+    opacity: 0.7;
+    transform: translate3d(0, 100%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes modalFadeIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes sectionFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes instagramEnter {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes instagramGentlePulse {
+  0%,
+  78%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+  84% {
+    opacity: 0.42;
+    transform: scale(1.04);
+  }
+  96% {
+    opacity: 0;
+    transform: scale(1.28);
+  }
+}
+
+@keyframes successCheckPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.floating-bottom-nav {
+  position: fixed !important;
+  top: auto !important;
+  left: 12px !important;
+  right: 12px !important;
+  bottom: calc(12px + env(safe-area-inset-bottom, 0px)) !important;
+  z-index: 9999 !important;
+  transform: none !important;
+}
+
+.floating-instagram-btn {
+  position: fixed !important;
+  top: auto !important;
+  right: 16px !important;
+  bottom: calc(
+    12px + env(safe-area-inset-bottom, 0px) +
+      var(--mobile-bottom-nav-height, 74px) + 12px
+  ) !important;
+  z-index: 9998 !important;
+  transform: none !important;
+}
+
+@media (min-width: 768px) {
+  .floating-instagram-btn {
+    bottom: 24px !important;
+    right: 24px !important;
+    z-index: 40 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
